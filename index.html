@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bucket Storage - Institusi Pendidikan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">☁️ <b>Bucket Storage</b> <span class="badge pub">Akses Publik</span></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Cari file berdasarkan nama (semua bucket)…" autocomplete="off">
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="side-head">
+      <h3>Bucket</h3>
+      <button id="btnNewBucket" class="btn primary sm">+ Buat Bucket</button>
+    </div>
+    <ul id="bucketList"></ul>
+    <button id="btnReset" class="btn ghost sm">Reset data contoh</button>
+  </aside>
+
+  <main>
+    <div id="searchView" hidden>
+      <h2>Hasil pencarian: <span id="searchTerm"></span></h2>
+      <p id="searchCount" class="muted"></p>
+      <table><thead><tr><th>Nama File</th><th>Bucket</th><th>Folder</th><th>Ukuran</th><th>Aksi</th></tr></thead>
+      <tbody id="searchBody"></tbody></table>
+    </div>
+
+    <div id="browseView">
+      <div class="crumbs" id="crumbs"></div>
+      <div class="toolbar">
+        <button id="btnNewFolder" class="btn">📁 Folder Baru</button>
+        <button id="btnUpload" class="btn primary">⬆ Unggah File</button>
+        <input type="file" id="fileInput" multiple hidden accept=".pdf,.docx,.xlsx,.jpg,.jpeg">
+        <button id="btnDelBucket" class="btn danger">🗑 Hapus Bucket</button>
+      </div>
+      <div id="drop" class="drop">Seret &amp; lepas file di sini (PDF, DOCX, XLSX, JPG)</div>
+      <table><thead><tr><th>Nama</th><th>Tipe</th><th>Ukuran</th><th>Diubah</th><th>Aksi</th></tr></thead>
+      <tbody id="listBody"></tbody></table>
+      <p id="empty" class="muted" hidden>Folder kosong.</p>
+    </div>
+  </main>
+</div>
+
+<div id="preview" class="modal" hidden><div class="modal-box"><button id="closePrev" class="btn sm">Tutup</button><div id="prevBody"></div></div></div>
+<div id="toast"></div>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
